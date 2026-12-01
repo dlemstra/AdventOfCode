@@ -13,3 +13,4 @@ Solutions for Advent of Code (https://adventofcode.com)
 - [2023](../../tree/main/2023): [PHP](https://php.net/)
 - [2024](../../tree/main/2024): [C# (WASM)](https://dot.net/)
 - [2025](../../tree/main/2024): C++
+- [2026](../../tree/main/2026): [Swift](https://www.swift.org/)

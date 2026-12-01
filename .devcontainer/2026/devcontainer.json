@@ -1,0 +1,14 @@
+{
+    "name": "Swift",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "EditorConfig.EditorConfig",
+                "swiftlang.swift-vscode"
+            ]
+        }
+    }
+}
