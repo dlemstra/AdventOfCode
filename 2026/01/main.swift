@@ -14,6 +14,20 @@ func removeMaxValue(counts: inout [Int64 : Int64]) -> Int64 {
     return maxKey
 }
 
+func removeMinValue(counts: inout [Int64 : Int64]) -> Int64 {
+    var minValue: Int64 = Int64.max
+    var minKey: Int64 = 0
+    for (key, value) in counts {
+        if value < minValue {
+            minValue = value
+            minKey = key
+        }
+    }
+
+    counts.removeValue(forKey: minKey)
+    return minKey
+}
+
 func readInput() -> [Int64] {
     do {
         return try String(contentsOfFile: "input", encoding: .utf8)
@@ -35,3 +49,8 @@ let max1 = removeMaxValue(counts: &counts);
 let max2 = removeMaxValue(counts: &counts);
 let max3 = removeMaxValue(counts: &counts);
 print(max1 * max2 * max3)
+
+let min1 = removeMinValue(counts: &counts);
+let min2 = removeMinValue(counts: &counts);
+let min3 = removeMinValue(counts: &counts);
+print(min1 * min2 * min3)
