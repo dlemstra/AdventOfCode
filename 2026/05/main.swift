@@ -1,4 +1,3 @@
-import Algorithms
 import Foundation
 
 func readInput() -> [String] {
@@ -98,60 +97,35 @@ func createButtons(_ input: [String]) -> [Button] {
     return buttons
 }
 
-func pressButtons(_ buttons: [Button], _ values: [Int]) -> Int {
-    var result = 0
-    for index in values {
-        result = buttons[index].press(number: result)
-    }
+func pressButtons(_ buttons: [Button], maxCount: Int = Int.max) -> Int {
+    var numbers: Set<Int> = [0]
+    var uniqueNumbers: Set<Int> = [0]
+    var count = 0
 
-    return result
-}
-
-func permutations(_ size: Int,maxCount: Int) -> AnySequence<[Int]> {
-    precondition(maxCount >= 0)
-
-    let values = Array(0..<size)
-    return AnySequence {
-        var indices = [0]
-        var finished = values.isEmpty || maxCount == 0
-
-        return AnyIterator<[Int]> {
-            guard !finished else { return nil }
-
-            let result = indices.map { values[$0] }
-
-            var position = indices.count - 1
-            while position >= 0 && indices[position] == values.count - 1 {
-                indices[position] = 0
-                position -= 1
-            }
-
-            if position >= 0 {
-                indices[position] += 1
-            } else if indices.count < maxCount {
-                indices.append(0)
-            } else {
-                finished = true
-            }
-
-            return result
+    while !numbers.isEmpty {
+        if count >= maxCount {
+            break
         }
+
+        var newNumbers: Set<Int> = []
+        for number in numbers {
+            for button in buttons {
+                let result = button.press(number: number)
+                if result <= 9999 && uniqueNumbers.insert(result).inserted {
+                    newNumbers.insert(result)
+                }
+            }
+        }
+
+        numbers = newNumbers
+        count += 1
     }
+
+    return uniqueNumbers.reduce(0, +)
 }
 
 let input = readInput()
 let buttons = createButtons(input)
 
-var uniqueNumbers: Set<Int> = []
-for permutation in permutations(buttons.count, maxCount: 3) {
-    let result = pressButtons(buttons, permutation)
-    uniqueNumbers.insert(result)
-}
-
-var total = 0
-for number in uniqueNumbers {
-    total += number
-}
-print(total)
-
-// print(result.count) // 120
+print(pressButtons(buttons, maxCount: 3))
+print(pressButtons(buttons))
